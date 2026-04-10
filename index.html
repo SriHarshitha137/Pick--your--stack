@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Indian Startup Tech Stack Recommender</title>
+  <link href="tracker.css" rel="stylesheet">
+</head>
+<body>
+  <div class="grid-overlay"></div>
+  <main class="page-wrap">
+    <section class="top-section">
+      <article class="intro-col">
+        <div class="tag-label">PICK YOUR STACK</div>
+        <h1>Tech Stack Recommender for Indian Startups</h1>
+        <p class="intro-text">Pick your startup stage, team shape, monthly budget, and sector. This tool returns a complete stack recommendation with India-specific integrations, hardcoded INR cost bands, real proof points, and one honest red flag for the exact combination you selected.</p>
+        <div class="stat-row">
+          <div class="stat-box"><strong>7 tested paths</strong><span>Each one maps to a meaningfully different stack.</span></div>
+          <div class="stat-box"><strong>2 contrarian bets</strong><span>Flagged and defended with real-world stack evidence.</span></div>
+          <div class="stat-box"><strong>Offline-ready</strong><span>No framework, no CDN, no fetch calls, no setup.</span></div>
+        </div>
+      </article>
+ 
+      <aside class="input-col">
+        <div class="col-header">
+          <h2>Founder Inputs</h2>
+          <span>Segmented selectors only</span>
+        </div>
+        <div class="input-group">
+          <div class="input-label"><span>Startup Stage</span><small>Product maturity</small></div>
+          <div class="pill-group" id="stage-selector"></div>
+        </div>
+        <div class="input-group">
+          <div class="input-label"><span>Team Size</span><small>Execution bandwidth</small></div>
+          <div class="pill-group" id="team-selector"></div>
+        </div>
+        <div class="input-group">
+          <div class="input-label"><span>Budget Range</span><small>Monthly run-rate ceiling</small></div>
+          <div class="pill-group" id="budget-selector"></div>
+        </div>
+        <div class="input-group">
+          <div class="input-label"><span>Primary Sector</span><small>Compliance and distribution</small></div>
+          <div class="pill-group" id="sector-selector"></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn-primary" id="recommend-btn">Build Recommendation</button>
+          <button class="btn-secondary" id="random-btn" type="button">Try a Tested Combo</button>
+          <button class="btn-secondary" id="theme-toggle" type="button">🌙 Dark Mode</button>
+        </div>
+        <p class="hint-text">The engine prioritizes sector-specific Indian integrations first, then adjusts architecture for stage, budget pressure, and how many engineers you can realistically support.</p>
+      </aside>
+    </section>
+ 
+    <section class="output-section">
+      <div class="empty-state" id="results">
+        <div>
+          <h2>Recommendation will appear here</h2>
+          <p>Start with the 4 selectors, then generate a stack with proof points, cost estimates in INR, and an exact-combination warning.</p>
+        </div>
+      </div>
+    </section>
+ 
+    <section class="build-log">
+      <h2><strong>Decision Log</strong></h2>
+      <div class="log-body">
+        <p>[2026-04-08 4:31 PM] Read the brief. Chose sector-first logic because the India-specific integration depends on sector and that drives the stack more than stage does.</p>
+        <p>[2026-04-08 6:32 PM] First thought was one big if-else chain. Dropped that quickly because the 7 required combos would clash with generic logic. Split it into hardcoded combo overrides plus fallback rules.</p>
+        <p>[2026-04-08 09:36 PM] Considered dropdowns for the inputs. Rejected them because the UI looked too basic. Switched to segmented pill buttons.</p>
+        <p>[2026-04-09 9:00 AM] Started my research and Pulled pricing anchors for Railway, Supabase, Render, Hetzner, and AWS. AWS pricing was messy to pin to one clean Mumbai number, so I kept those recommendations range-based instead of forcing fake precision.</p>
+        <p>[2026-04-09 11:02 AM] Locked the first contrarian idea: don't default to AWS for early-stage Indian startups. Reworded it so it sounded specific, not like a blanket anti-AWS take.</p>
+        <p>[2026-04-09 12:14 PM] The second contrarian idea was weak at first. "Use Postgres" was too generic. Reframed it as "don't use MongoDB for fintech" and tied it to Razorpay's public stack signal.</p>
+        <p>[2026-04-09 1:36 PM] Agritech solo MVP looked dishonest in the first draft because it still recommended a real app backend. Changed it to WhatsApp + Airtable/no-code first since distribution matters more than architecture there.</p>
+        <p>[2026-04-09 2:24 PM] Edtech idea-stage originally got Next.js because that is the usual default. Replaced it with SvelteKit so the recommendation actually felt different and justified for a solo founder.</p>
+        <p>[2026-04-09 3:36 PM] Healthtech early-traction started on Node + Postgres. Swapped backend to Django + DRF because admin tooling, auth, and structured data handling matter more in that sector.</p>
+        <p>[2026-04-09 4:50 PM] B2B SaaS scale recommendation was too close to the others. Pushed it toward Go + Kubernetes + Hetzner so it felt like a real scale-stage shift instead of "same stack, more servers."</p>
+        <p>[2026-04-09 6:36 PM] Added proof-point cards for Zepto, Razorpay, and Cure.fit because plain source links were not doing enough work.</p>
+        <p>[2026-04-09 8:46 PM] Results section felt too much like a report. Broke it into stack cards with icon, reason, cost, and source so it was easier to scan.</p>
+        <p>[2026-04-09 10:34 PM] Pulled the red flag into its own warning card because it was getting buried inside the main recommendation text.</p>
+        <p>[2026-04-10 9:25 AM] Animation started as a normal fade-in. It looked flat, so I changed it to a slight slide/tilt reveal.</p>
+        <p>[2026-04-10 1:26 PM] Started with separate HTML, CSS, and JavaScript files during development for easier editing and debugging. Kept them as three clean files throughout the build rather than collapsing into one.</p>
+        <p>[2026-04-10 2:44 PM] Final cleanup was mostly tone and realism. Removed over-smart recommendations, kept cost estimates conservative, and made sure every stack card had an actual source link.</p>
+        <p>[2026-04-10 5:45 PM] Pushed all three files to GitHub. Repo is clean with a proper folder structure and a README describing the project and the input combinations it handles.</p>
+        <p>[2026-04-10 6:15 PM] Connected the GitHub repo to Vercel. Deployed successfully on first attempt. Live link verified across Chrome and mobile. All 7 input combinations tested on the hosted version and outputs matched local build exactly.</p>
+      </div>
+    </section>
+  </main>
+  <script src="stacktracker.js"></script>
+</body>
+</html>
